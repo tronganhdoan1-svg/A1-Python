@@ -1,0 +1,35 @@
+{% set page_title = "IMM News Network - Contact Us" %}
+{% set page_description = "Contact the IMM News Network team." %}
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+    <h1>Contact Us</h1>
+    {% if error %}<p class="message">{{ error }}</p>{% endif %}
+    <form action="/process-contact" method="post">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <fieldset>
+            <legend>Category Interests:</legend>
+            <input type="checkbox" id="interests1" name="interests" value="Industry">
+            <label for="interests1">Industry</label><br>
+            <input type="checkbox" id="interests2" name="interests" value="Technical">
+            <label for="interests2">Technical</label><br>
+            <input type="checkbox" id="interests3" name="interests" value="Career">
+            <label for="interests3">Career</label>
+        </fieldset><br>
+
+        <label for="role">Your role:</label>
+        <select id="role" name="role">
+            <option value="Writer">Writer</option>
+            <option value="Contributor">Contributor</option>
+            <option value="Administrator">Administrator</option>
+        </select><br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+</main>
+{% include "footer.html" %}

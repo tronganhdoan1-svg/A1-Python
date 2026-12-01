@@ -1,0 +1,16 @@
+{% set page_title = "Delete article" %}
+{% set page_description = "Confirm deleting an article." %}
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+  <h1>Are you sure you want to delete this article?</h1>
+  <p><strong>{{ row.title }}</strong></p>
+  <p>By {{ row.author }} · {{ row.category }}</p>
+  <p>Its likes will be deleted too.</p>
+  <a href="/admin">Cancel</a>
+  <form action="/confirm-delete-article" method="POST">
+    <input type="hidden" name="articleId" value="{{ row.articleId }}">
+    <input type="submit" value="Yes, delete it">
+  </form>
+</main>
+{% include "footer.html" %}

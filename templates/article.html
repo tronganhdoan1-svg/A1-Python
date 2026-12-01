@@ -1,0 +1,35 @@
+{% set page_title = article.title ~ " | IMM News Network" %}
+{% set page_description = article.preview %}
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+    <p><a href="/">Go back</a></p>
+    <article>
+        <div class="like-bar">
+            {% if session.get("logged_in") %}
+                {% if liked %}
+                    <span class="liked-icon" role="img" aria-label="You liked this article">&#10084;&#65039;</span> You liked this.
+                    <form action="/unlike" method="POST">
+                        <input type="hidden" name="articleId" value="{{ article.articleId }}">
+                        <input type="submit" value="Unlike">
+                    </form>
+                {% else %}
+                    <form action="/like" method="POST">
+                        <input type="hidden" name="articleId" value="{{ article.articleId }}">
+                        <input type="submit" value="Like">
+                    </form>
+                {% endif %}
+            {% endif %}
+            <span class="likes">{{ like_count }} {{ "like" if like_count == 1 else "likes" }}</span>
+            {% if not session.get("logged_in") %}<a href="/login">Log in</a> to like this article.{% endif %}
+        </div>
+        <h1>{{ article.title }}</h1>
+        <p>By {{ article.author }} · {{ article.category }}</p>
+        <img src="/static/images/{{ article.image }}" alt="{{ article.imageAlt }}" width="600">
+        {# the body is HTML written by administrators, so it is printed as HTML #}
+        {{ article.body | safe }}
+        <p>Source: <a href="{{ article.sourceUrl }}" target="_blank">Read the original article</a></p>
+    </article>
+    <p><a href="/">Go back</a></p>
+</main>
+{% include "footer.html" %}

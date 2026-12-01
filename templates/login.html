@@ -1,0 +1,20 @@
+{% set page_title = "Member login" %}
+{% set page_description = "Log in to IMM News Network." %}
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+  <h1>Member Login</h1>
+  <p>Not a member yet? <a href="/register">Register here</a>.</p>
+  {% if error %}<p class="message">{{ error }}</p>{% endif %}
+  {% if message %}<p class="message">{{ message }}</p>{% endif %}
+  <form action="/process-login" method="POST">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" required>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required>
+
+    <p><input type="submit" value="Log in"></p>
+  </form>
+</main>
+{% include "footer.html" %}

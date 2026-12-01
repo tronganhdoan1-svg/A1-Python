@@ -1,0 +1,10 @@
+{% set page_title = heading ~ " | IMM News Network" %}
+{% set page_description = heading %}
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+    <h1>{{ heading }}</h1>
+    <p>{{ message }}</p>
+    <a href="{{ link }}">{{ link_text }}</a>
+</main>
+{% include "footer.html" %}

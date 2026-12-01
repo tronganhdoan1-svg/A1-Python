@@ -1,0 +1,22 @@
+{% set page_title = "Become a member" %}
+{% set page_description = "Register as an IMM News Network member to like articles." %}
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+  <h1>Become a Member</h1>
+  <p>Members can like articles. Already a member? <a href="/login">Log in</a>.</p>
+  {% if error %}<p class="message">{{ error }}</p>{% endif %}
+  <form action="/process-register" method="POST">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" maxlength="50" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="password">Password (at least 8 characters)</label>
+    <input type="password" id="password" name="password" minlength="8" required>
+
+    <p><input type="submit" value="Register"></p>
+  </form>
+</main>
+{% include "footer.html" %}

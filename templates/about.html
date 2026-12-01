@@ -1,0 +1,11 @@
+{% set page_title = "IMM News Network - About Us" %}
+{% set page_description = "About IMM News Network and what we cover." %}
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+    <h1>About IMM News Network</h1>
+    {% for paragraph in about.split("\n\n") %}
+    <p>{{ paragraph }}</p>
+    {% endfor %}
+</main>
+{% include "footer.html" %}

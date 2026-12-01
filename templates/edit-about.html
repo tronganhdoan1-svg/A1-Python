@@ -1,0 +1,15 @@
+{% set page_title = "Edit About page" %}
+{% set page_description = "Edit the About page text." %}
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+  <h1>Edit About Page</h1>
+  {% if error %}<p class="message">{{ error }}</p>{% endif %}
+  <form action="/confirm-edit-about" method="POST">
+    <label for="content">About text (leave a blank line between paragraphs)</label>
+    <textarea id="content" name="content" rows="10" required>{{ content }}</textarea>
+    <p><a href="/admin">Cancel</a></p>
+    <p><input type="submit" value="Save About page"></p>
+  </form>
+</main>
+{% include "footer.html" %}

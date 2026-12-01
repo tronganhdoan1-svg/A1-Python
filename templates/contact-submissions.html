@@ -1,0 +1,36 @@
+{% set page_title = "Contact submissions" %}
+{% set page_description = "Contact form submissions." %}
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+  <h1>Contact Form Submissions</h1>
+  <p><a href="/admin">Back to dashboard</a></p>
+  {% if rows %}
+  <table>
+    <caption>Messages sent through the contact form, newest first</caption>
+    <thead>
+      <tr>
+        <th scope="col">Date</th>
+        <th scope="col">Name</th>
+        <th scope="col">Email</th>
+        <th scope="col">Interests</th>
+        <th scope="col">Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.submittedAt }}</td>
+        <td>{{ row.name }}</td>
+        <td>{{ row.email }}</td>
+        <td>{{ row.interests if row.interests else "None" }}</td>
+        <td>{{ row.role }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No submissions yet.</p>
+  {% endif %}
+</main>
+{% include "footer.html" %}

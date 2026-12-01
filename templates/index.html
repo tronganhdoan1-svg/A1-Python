@@ -1,0 +1,52 @@
+{% set page_title = "IMM News Network" %}
+{% set page_description = "News on the interactive media industry, technical deep-dives, and career advice." %}
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+    <section>
+        <h1>Welcome to IMM News Network</h1>
+        <p>Your source for news on the interactive media industry, technical deep-dives, and career advice for people building the web.</p>
+    </section>
+
+    {% if featured %}
+    <section class="featured" id="featured">
+    <h2>Featured Article</h2>
+        {% set a = featured %}
+        {% include "card.html" %}
+    </section>
+    {% endif %}
+
+    <div class="categories">
+        <section id="industry">
+            <h2>Industry</h2>
+            {% for a in industry %}
+            {% include "card.html" %}
+            {% endfor %}
+        </section>
+        <section id="technical">
+            <h2>Technical</h2>
+            {% for a in technical %}
+            {% include "card.html" %}
+            {% endfor %}
+        </section>
+        <section id="career">
+            <h2>Career</h2>
+            {% for a in career %}
+            {% include "card.html" %}
+            {% endfor %}
+        </section>
+    </div>
+    <br>
+    <section>
+    <h2>Watch</h2>
+        <video controls width="600">
+            <source src="/static/videos/Amiya.mp4" type="video/mp4">
+        </video>
+    </section>
+    <br>
+    <section>
+        <h2>Site Traffic</h2>
+        <div id="visitor-table"></div>
+    </section>
+</main>
+{% include "footer.html" %}

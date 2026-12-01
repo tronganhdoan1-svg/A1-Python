@@ -1,0 +1,8 @@
+<article>
+    <img src="/static/images/{{ a.image }}" alt="{{ a.imageAlt }}" width="300">
+    <h3>{{ a.title }}</h3>
+    <p class="author">By {{ a.author }}</p>
+    <p>{{ a.preview }}</p>
+    <p class="likes">{{ a.likeCount }} {{ "like" if a.likeCount == 1 else "likes" }}</p>
+    <a href="/article/{{ a.articleId }}">Read full article</a>
+</article>

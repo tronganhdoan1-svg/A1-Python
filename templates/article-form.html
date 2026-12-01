@@ -1,0 +1,43 @@
+{% set page_title = heading %}
+{% set page_description = heading %}
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+  <h1>{{ heading }}</h1>
+  {% if error %}<p class="message">{{ error }}</p>{% endif %}
+  <form action="{{ action }}" method="POST">
+    {% if row %}<input type="hidden" name="articleId" value="{{ row.articleId }}">{% endif %}
+
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" value="{{ row.title if row else '' }}" required>
+
+    <label for="author">Author</label>
+    <input type="text" id="author" name="author" value="{{ row.author if row else '' }}" required>
+
+    <label for="category">Category</label>
+    <select id="category" name="category">
+      {% for cat in ["Industry", "Technical", "Career"] %}
+      <option value="{{ cat }}" {% if row and row.category == cat %}selected{% endif %}>{{ cat }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="image">Image file name (inside static/images)</label>
+    <input type="text" id="image" name="image" value="{{ row.image if row else 'placeholder.png' }}" required>
+
+    <label for="imageAlt">Image description (alt text)</label>
+    <input type="text" id="imageAlt" name="imageAlt" value="{{ row.imageAlt if row else '' }}" required>
+
+    <label for="preview">Preview text</label>
+    <textarea id="preview" name="preview" rows="3" required>{{ row.preview if row else '' }}</textarea>
+
+    <label for="body">Full article text (HTML: use &lt;p&gt;, &lt;h2&gt; and &lt;img&gt; tags)</label>
+    <textarea id="body" name="body" rows="14" required>{{ row.body if row else '' }}</textarea>
+
+    <label for="sourceUrl">Source URL</label>
+    <input type="url" id="sourceUrl" name="sourceUrl" value="{{ row.sourceUrl if row else '' }}" required>
+
+    <p><a href="/admin">Cancel</a></p>
+    <p><input type="submit" value="Save article"></p>
+  </form>
+</main>
+{% include "footer.html" %}

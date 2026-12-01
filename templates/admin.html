@@ -1,0 +1,49 @@
+{% set page_title = "Admin dashboard" %}
+{% set page_description = "IMM News Network content management." %}
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+  <h1>Admin Dashboard</h1>
+  <p>Logged in as {{ session.get("username") }}.</p>
+
+  <ul>
+    <li><a href="/add-article">Add a new article</a></li>
+    <li><a href="/edit-about">Edit the About page</a></li>
+    <li><a href="/contact-submissions">View contact form submissions</a></li>
+  </ul>
+
+  <h2>Articles</h2>
+  <table class="admin-table">
+    <caption>All articles</caption>
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Title</th>
+        <th scope="col">Category</th>
+        <th scope="col">Featured</th>
+        <th scope="col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.articleId }}</td>
+        <td><a href="/article/{{ row.articleId }}">{{ row.title }}</a></td>
+        <td>{{ row.category }}</td>
+        <td>{% if row.isFeatured == 1 %}Yes{% else %}No{% endif %}</td>
+        <td>
+          <a href="/edit-article/{{ row.articleId }}">Edit</a> |
+          <a href="/delete-article/{{ row.articleId }}">Delete</a>
+          {% if row.isFeatured != 1 %}
+          <form action="/set-featured" method="POST">
+            <input type="hidden" name="articleId" value="{{ row.articleId }}">
+            <input type="submit" value="Set as featured">
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</main>
+{% include "footer.html" %}

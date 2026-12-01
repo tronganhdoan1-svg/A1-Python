@@ -1,0 +1,10 @@
+{% set page_title = "Thank you | IMM News Network" %}
+{% set page_description = "Your message was sent to IMM News Network." %}
+{% include "head.html" %}
+{% include "header.html" %}
+<main>
+    <h1>Thank you, {{ name }}!</h1>
+    <p>Your message was received. We will reply to {{ email }}.</p>
+    <a href="/">Return home</a>
+</main>
+{% include "footer.html" %}
